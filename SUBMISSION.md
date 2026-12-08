@@ -6,8 +6,8 @@
 
 - **Project name:** Halfsies
 - **Tagline (elevator pitch):** Three new shapes every day. One straight cut each. How close to a perfect half can you get, and can you beat the hive mind?
-- **App listing:** https://developers.reddit.com/apps/halfsies  ← confirm after `devvit upload` (the name may need a suffix if it's taken)
-- **Demo subreddit:** r/<playtest sub>  ← from `devvit playtest` output
+- **App listing:** https://developers.reddit.com/apps/halfsies0
+- **Demo subreddit:** r/halfsies0_dev (private playtest sub; admins auto-join via devvit-dev-bot)
 - **Demo post:** https://www.reddit.com/r/<sub>/comments/<id>  ← today's Halfsies post
 - **Repo (optional):** https://github.com/mritopper/halfsies  ← if you want it public
 - **Video (optional, < 1 min):** YouTube link
