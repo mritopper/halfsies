@@ -1,0 +1,189 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Bricolage';
+  src: url('/fonts/bricolage.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f6f1e7;
+  --paper-2: #ece3d2;
+  --card: #fffaf0;
+  --ink: #1f1b16;
+  --ink-2: #6a5f52;
+  --accent: #e0492f;
+  --accent-ink: #ffffff;
+  --hive: #168f7e;
+  --dot: rgba(31, 27, 22, 0.1);
+  --font-display: 'Bricolage', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #1b1814;
+    --paper-2: #26211b;
+    --card: #2a241d;
+    --ink: #f3ebdd;
+    --ink-2: #b9ad9c;
+    --accent: #ff7158;
+    --accent-ink: #1b1814;
+    --hive: #3fd0b8;
+    --dot: rgba(243, 235, 221, 0.1);
+    color-scheme: dark;
+  }
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- wordmark: the name itself is cut in half */
+.wordmark {
+  position: relative;
+  display: inline-block;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: var(--ink);
+}
+.wordmark span {
+  display: block;
+}
+.wordmark .wm-a {
+  clip-path: polygon(0 0, 100% 0, 100% 38%, 0 66%);
+}
+.wordmark .wm-b {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 66%, 100% 38%, 100% 100%, 0 100%);
+  transform: translate(0.06em, 0.05em);
+  color: var(--accent);
+}
+
+/* ---------- buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.7em 1.4em;
+  font-weight: 750;
+  font-size: 1.05rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 4px 0 var(--ink);
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    opacity 0.2s;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn--ghost {
+  background: var(--card);
+  color: var(--ink);
+}
+.btn--small {
+  font-size: 0.9rem;
+  padding: 0.5em 1em;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.btn:focus-visible,
+.board:focus-visible,
+.link:focus-visible {
+  outline: 3px solid var(--hive);
+  outline-offset: 3px;
+}
+
+.link {
+  background: none;
+  border: none;
+  color: var(--ink-2);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0.25em;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.15em 0.65em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--card);
+}
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+/* ---------- the board */
+.board {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+}
+.board--live {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.pop-in {
+  animation: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tile {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-in {
+    animation: none;
+  }
+}
