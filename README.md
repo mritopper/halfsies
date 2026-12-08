@@ -65,6 +65,11 @@ npm run deploy            # type-check, lint, upload
 
 To preview the UI without Reddit, serve `dist/client` on `localhost` and open `game.html`. A local mock with a synthetic crowd kicks in automatically (add `?day=YYYY-MM-DD` to try other days).
 
+## Links
+
+- App: https://developers.reddit.com/apps/halfsies0
+- Play: r/halfsies0_dev
+
 ## Credits
 
 Font: Bricolage Grotesque (SIL Open Font License). All shapes are procedurally generated.
